@@ -1,0 +1,92 @@
+name: Release Foundry Module
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build module.json and release ZIP
+        env:
+          GITHUB_REF_NAME: ${{ github.ref_name }}
+          GITHUB_REF: ${{ github.ref }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'EOF'
+          import json, os, zipfile
+
+          with open('module.json', 'r', encoding='utf-8') as f:
+              mod = json.load(f)
+
+          mod_id = mod['id']
+          repo = os.environ['GITHUB_REPOSITORY']
+          ref = os.environ.get('GITHUB_REF', '')
+          ref_name = os.environ.get('GITHUB_REF_NAME', '')
+
+          if ref.startswith('refs/tags/'):
+              tag = ref_name
+              version = tag.lstrip('vV')
+          else:
+              version = mod['version']
+              tag = f'v{version}'
+
+          zip_name = f'{mod_id}.zip'
+          mod['version'] = version
+          mod['url'] = f'https://github.com/{repo}'
+          mod['manifest'] = f'https://github.com/{repo}/releases/latest/download/module.json'
+          mod['download'] = f'https://github.com/{repo}/releases/download/{tag}/{zip_name}'
+          mod['readme'] = f'https://github.com/{repo}/blob/main/README.md'
+          mod['bugs'] = f'https://github.com/{repo}/issues'
+
+          os.makedirs('dist', exist_ok=True)
+          manifest_out = os.path.join('dist', 'module.json')
+          with open(manifest_out, 'w', encoding='utf-8', newline='\n') as f:
+              json.dump(mod, f, ensure_ascii=False, indent=2)
+              f.write('\n')
+
+          include_files = ['README.md', 'LICENSE']
+          include_dirs = ['scripts', 'styles', 'lang']
+
+          zip_out = os.path.join('dist', zip_name)
+          with zipfile.ZipFile(zip_out, 'w', zipfile.ZIP_DEFLATED) as zf:
+              zf.write(manifest_out, f'{mod_id}/module.json')
+              for fn in include_files:
+                  if os.path.isfile(fn):
+                      zf.write(fn, f'{mod_id}/{fn}')
+              for d in include_dirs:
+                  if os.path.isdir(d):
+                      for root, _dirs, files in os.walk(d):
+                          for fn in sorted(files):
+                              fp = os.path.join(root, fn)
+                              rel = os.path.relpath(fp, '.').replace('\\', '/')
+                              zf.write(fp, f'{mod_id}/{rel}')
+
+          print(f'Built {manifest_out} and {zip_out} for {repo} ({tag})')
+          EOF
+
+      - name: Upload build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: simple-mindmap-release
+          path: |
+            dist/module.json
+            dist/simple-mindmap.zip
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/module.json
+            dist/simple-mindmap.zip
+          generate_release_notes: true

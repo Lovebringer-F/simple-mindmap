@@ -1,20 +1,25 @@
 {
   "id": "simple-mindmap",
-  "title": "Simple MindMap",
-  "description": "Простые MindMap диаграммы.",
-  "version": "1.5.0",
+  "title": "LAR - MindMap",
+  "description": "Interactive node-graph relationship boards, groups with lock & visibility controls, reputation tracking, personal player maps, and real-time collaborative editing. Part of the Lovebringer's Animated Realms ecosystem — support development on Patreon: https://www.patreon.com/larbattlemaps",
+  "version": "2.1.2",
   "compatibility": {
-    "minimum": "11",
-    "verified": "14",
-    "maximum": "14"
+    "minimum": "12",
+    "verified": "14"
   },
   "authors": [
     {
-      "name": "Lovebringer"
+      "name": "Lovebringer's Animated Realms",
+      "url": "https://www.patreon.com/larbattlemaps"
     }
   ],
+  "url": "https://github.com/Lovebringer-F/simple-mindmap",
+  "socket": true,
   "esmodules": [
     "scripts/main.js"
+  ],
+  "styles": [
+    "styles/mindmap.css"
   ],
   "languages": [
     {
@@ -28,8 +33,9 @@
       "path": "lang/ru.json"
     }
   ],
-  "styles": [],
-  "url": "https://github.com/Lovebringer-F/simple-mindmap",
-  "manifest": "https://github.com/Lovebringer-F/simple-mindmap/releases/download/v1.5.0/module.json",
-  "download": "https://github.com/Lovebringer-F/simple-mindmap/releases/download/v1.5.0/simple-mindmap.zip"
+  "manifest": "https://github.com/Lovebringer-F/simple-mindmap/releases/latest/download/module.json",
+  "download": "https://github.com/Lovebringer-F/simple-mindmap/releases/download/v2.1.2/simple-mindmap.zip",
+  "readme": "https://github.com/Lovebringer-F/simple-mindmap/blob/main/README.md",
+  "bugs": "https://github.com/Lovebringer-F/simple-mindmap/issues",
+  "license": "LICENSE"
 }

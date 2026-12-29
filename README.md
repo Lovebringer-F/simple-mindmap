@@ -1,83 +1,65 @@
-# simple-mindmap
+# LAR - MindMap
 
-⚙️ **Установка/installation**
-Модуль Simple MindMap должен быть доступен для установки через ссылку
-`https://raw.githubusercontent.com/Lovebringer-F/simple-mindmap/refs/heads/main/module.json`
-The Simple MindMap module can be installed using the following Manifest URL:
-`https://raw.githubusercontent.com/Lovebringer-F/simple-mindmap/refs/heads/main/module.json`
+A system-agnostic **Foundry VTT (v12–v14)** module for interactive campaign mind maps, NPC/faction relationship boards, reputation tracking, and personal player maps — built by **Lovebringer's Animated Realms**.
 
-![Пример работы модуля Simple Mindmap](Example.png)
+* **LAR Ecosystem Hub (Optional):** [LAR Hub](https://github.com/Lovebringer-F/Lar-hub)
+* **Support & 4K Animated Battlemaps:** [Patreon — Lovebringer's Animated Realms](https://www.patreon.com/larbattlemaps)
 
-Simple MindMap is a lightweight yet powerful tool for creating mind maps, relationship charts, quest logs, and investigation boards right inside Foundry VTT. The module operates extremely fast, as all editing rights are strictly restricted to the Gamemaster (GM), and players only see what they are allowed to see, with no delays or desyncs.
+---
 
-Below is a complete list of the module's features.
+## Features
 
-🎛 Main Interface & Navigation
+* **Interactive Node-Link Boards:** Create card nodes, text nodes, lockable groups/fields, and cross-map portal links with curved, straight, or orthogonal connections.
+* **Foundry Document Linking:** Drag and drop Actors, Journals, Items, or Scenes directly onto the canvas; right-click any linked card to open its sheet.
+* **Reputation Sidebar:** Track party and individual character standing across factions and NPCs with custom folders, colors, auto-calculated averages, and optional reputation badges directly on nodes.
+* **Shared & Personal Maps:** Maintain GM-controlled shared maps (with visibility toggles and optional GM approval for player edits) alongside private personal player maps.
+* **Real-Time Collaboration:** Live socket sync across connected players, multi-select (`Ctrl + Click` / box select), search, saved default camera views, and customizable themes & fonts.
+* **Optional Mobile Integration:** Works seamlessly with **[LAR - Daggerheart IRL](https://github.com/Lovebringer-F/lar-daggerheart-irl)** and **[LAR Hub](https://github.com/Lovebringer-F/Lar-hub)** for viewing/editing boards on phones and tabletop TVs.
+* **Bilingual UI:** Full English and Russian localization.
 
-Floating Button: Access the module via a convenient floating button that can be dragged to any corner of the screen. If it ever gets lost off-screen, there's a "Reset floating button" checkbox in the module settings.
+---
 
-Custom Map Center: You can set the perfect zoom and camera position for each map, then click the "Crosshairs" 🎯 button in the interface. Now, the view reset button will always return you to this saved angle.
+## Installation
 
-Free Navigation:
+1. Open Foundry VTT → **Add-on Modules → Install Module**.
+2. Paste the Manifest URL into the **Manifest URL** field at the bottom:
+   ```text
+   https://github.com/Lovebringer-F/simple-mindmap/releases/latest/download/module.json
+   ```
+3. Click **Install**, then enable **LAR - MindMap** in your world's **Manage Modules** menu.
 
-RMB + Drag: Pan the canvas.
+> **Package ID Note:** This module keeps its legacy package ID (`simple-mindmap`) so existing worlds retain all saved maps, reputation data, and integrations without migration.
 
-Mouse Wheel: Zoom in / out.
+---
 
-LMB on background: Lasso selection.
+## Controls Quick Reference
 
-Ctrl + Click: Multi-select several objects.
+* **Right-drag:** Pan canvas
+* **Scroll wheel:** Zoom in / out
+* **Drag node:** Move element
+* **Edge port or `Shift + Drag`:** Create connection
+* **Double-click:** Edit card, text, group, or link
+* **Right-click node:** Open linked Foundry document
+* **`Ctrl + Click` / Drag box:** Multi-select
+* **`Delete`:** Remove selected elements
 
-Delete: Remove all selected objects.
+---
 
-🗂 Map Elements (Nodes, Fields, and Text)
+## Privacy & Local Data
 
-Drag & Drop Integration: Simply drag any Actor, Item, Journal Entry, RollTable, or Scene from the Foundry sidebar directly onto the canvas. The module will automatically create a card with the portrait and name. Double-clicking the portrait will open the corresponding sheet/journal! (Note: dragging a token out of the card onto the scene works correctly and does not accidentally move the card itself).
+All boards, notes, and reputation entries are stored strictly inside your own Foundry VTT world data. This module has zero external servers, telemetry, or tracking.
 
-Text Blocks: Just want to add a header? Create a text node. You can change its size, text color, background color, and even the font (Signika, Arial, Times New Roman, Modesto).
+---
 
-Fields (Groups): Allow you to visually group elements together. You can customize the border color, fill opacity, and even set a background image (URL) that beautifully blends with the chosen color.
+## Transparency: AI-Assisted Development
 
-Links to other maps: You can create portal-cards that transport you to another mind map on double-click. Perfect for multi-level investigations!
+This module is designed, tested, and maintained by a solo creator (**Lovebringer's Animated Realms**) and was built with **significant AI assistance** for writing, structuring, and refactoring the code.
 
-🔗 Advanced Connections & Branches
+Everything in this repository is open for inspection — bug reports, suggestions, and pull requests are always welcome.
 
-Creating Connections: Hold Shift and click on a card, then click on another card to connect them.
+---
 
-Interactive Attachment Points: The endpoints where a connection attaches to a card are now interactive. They turn bold on hover. Pull the endpoint to:
+## Support & Feedback
 
-Detach the connection and reconnect it to a different card.
-
-Delete the connection by simply dropping the endpoint in an empty space on the canvas.
-
-Branches (Forks): Hold Shift and click on the central block of an existing connection to pull a new line from it. Great for creating flowcharts where one event leads to three different outcomes!
-
-Line Customization: You can change the style (Solid, Dashed, Dotted), shape (Curve, Straight, Orthogonal), and color. You can also toggle an arrow at the end.
-
-Bare Lines: If a connection (or branch) has no label and no notes, the central UI block is not rendered, leaving a beautiful bare line. To open its settings, simply double-click the line itself.
-
-Compact UI: For labeled connections, the control buttons (pin, visibility toggle) are hidden and only appear on hover to avoid cluttering the map.
-
-📝 Smart Notes System
-
-Now every card, text block, field, and even connection has a built-in notes system!
-
-Smart Autosize: Cards automatically grow in height to accommodate all note items. You won't have to scroll through a tiny internal block. (An inner scrollbar will only appear if you manually shrink the card via the bottom-right corner).
-
-Connection Notes: Labels under connections have received a beautiful visual container (border, background, and shadow), making the text readable over any intersecting lines.
-
-GM Secrets: When adding a note, the GM can check the "GM" box — this item will then only be visible to them.
-
-Authorship tracking: Below each note, it shows who left it (however, in the current architecture, only the GM can edit the map).
-
-👁‍🗨 Visibility Control (Fog of War for mind maps)
-
-GM-Only Architecture: Players only see what you show them. Editing is completely disabled for players for perfect performance.
-
-Hiding Elements: Every element (card, connection, text, field) has an "Eye" icon. In one click, you can hide or show the element to players.
-
-Cascading Hiding: * If you hide a Field (Group), all cards and connections inside it are automatically hidden from players.
-
-If you hide a card — all connections leading to it also disappear for players.
-
-If you hide the entire map (via the top panel) — players will see a message that the map is temporarily hidden by the GM.
+* **Patreon (4K Animated Battlemaps & Module Support):** [https://www.patreon.com/larbattlemaps](https://www.patreon.com/larbattlemaps)
+* **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/Lovebringer-F/simple-mindmap/issues)
